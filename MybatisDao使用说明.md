@@ -6,28 +6,22 @@ MybatisDao结合Mybatis和Spring，封装了数据库的所有操作，避免每
 Mybatis跟原始使用方式的配置一样，没有任何需要改变的。
 需要注意的是配置的SqlSessionTemplate，名称为sqlSession，因为MybatisDao的默认构造函数根据这个名称查找的SqlSessionTemplate，也可以通过另外一个构造方法手动指定SqlSessionTemplate，这样就可以很方便的支持多数据源的情况了，例如：
 
-`	<!-- 数据源配置, 不使用连接池  -->`
-	`<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">`
-		`<property name="driverClassName" value="${jdbc.driver}" />`
-		`<property name="url" value="${jdbc.url}" />`
-		`<property name="username" value="${jdbc.username}"/>`
-		`<property name="password" value="${jdbc.password}"/>`
-	`</bean>`
+`
+	<!--配置Mybatis -->
+	<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource" />
+		<!-- 指定sqlMapConfig总配置文件，订制的environment在spring容器中不在生效 -->
+		<!-- <property name="configLocation" value="classpath:sqlMapConfig.xml"/> -->
+		<!--指定实体类映射文件，可以指定同时指定某一包以及子包下面的所有配置文件，mapperLocations和configLocation有一个即可，当需要为实体类指定别名时，可指定configLocation属性，再在mybatis总配置文件中采用mapper引入实体类映射文件 -->
+		<property name="mapperLocations" value="classpath*:META-INF/mapper/*.xml" />
+		<property name="typeAliasesPackage" value="com.plx.model" />
+	</bean>
 
-	`<!--配置Mybatis -->`
-	`<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">`
-		`<property name="dataSource" ref="dataSource" />`
-		`<!-- 指定sqlMapConfig总配置文件，订制的environment在spring容器中不在生效 -->`
-		`<!-- <property name="configLocation" value="classpath:sqlMapConfig.xml"/> -->`
-		`<!--指定实体类映射文件，可以指定同时指定某一包以及子包下面的所有配置文件，mapperLocations和configLocation有一个即可，当需要为实体类指定别名时，可指定configLocation属性，再在mybatis总配置文件中采用mapper引入实体类映射文件 -->`
-		`<property name="mapperLocations" value="classpath*:mapper/*.xml" />`
-		`<property name="typeAliasesPackage" value="com.test.model" />`
-	`</bean>`
-
-	`<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate"`
-		`scope="prototype">`
-		`<constructor-arg index="0" ref="sqlSessionFactory" />`
-	`</bean>`
+	<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate"
+		scope="prototype">
+		<constructor-arg index="0" ref="sqlSessionFactory" />
+	</bean>
+`
 
 # MybatisDao使用
 
