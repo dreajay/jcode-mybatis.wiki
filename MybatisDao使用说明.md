@@ -7,11 +7,10 @@ Mybatis跟原始使用方式的配置一样，没有任何需要改变的。
 
 需要注意的是配置的SqlSessionTemplate，名称为sqlSession，因为MybatisDao的默认构造函数根据这个名称查找的SqlSessionTemplate，也可以通过另外一个构造方法手动指定SqlSessionTemplate，这样就可以很方便的支持多数据源的情况了，例如：
 
-`
-	<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate"
-		scope="prototype">
-		<constructor-arg index="0" ref="sqlSessionFactory" />
-	</bean>
+`   
+<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate" scope="prototype">   
+	<constructor-arg index="0" ref="sqlSessionFactory" />   
+</bean>  
 `
 
 
