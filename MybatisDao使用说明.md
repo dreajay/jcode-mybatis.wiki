@@ -17,12 +17,13 @@ Mybatis跟原始使用方式的配置一样，没有任何需要改变的。
 # MybatisDao使用
 
 ## 创建MybatisDao对象
-指定命名空间创建MybatisDao对象：
-public MybatisDao(String mapperNamespace)   
+1.指定命名空间创建MybatisDao对象： 
+public MybatisDao(String mapperNamespace)     
 
-MybatisDao dao = new MybatisDao(User.class.getName());
+MybatisDao dao = new MybatisDao(User.class.getName());  
 
-指定命名空间mapperNamespace和SqlSessionTemplate创建MybatisDao对象：
+2.指定命名空间mapperNamespace和SqlSessionTemplate创建MybatisDao对象：   
+
 public MybatisDao(String mapperNamespace, SqlSessionTemplate sqlSession)
 
 ## 添加对象
@@ -38,9 +39,11 @@ int result = dao.update(user);
 int result = dao.delete(user);
 
 ## 分页查询列表
-List<User> list = dao.selectListByPage(user, pageNum, pageSize);  
-或： 
-List<User> list = dao.selectListByPage(user, rowNum, pageSize); 
+List<User> list = dao.selectListByPage(user, pageNum, pageSize);     
+
+或：      
+
+List<User> list = dao.selectListByPage(user, rowNum, pageSize);     
 
 ## 查询所有
 List<User> list = dao.selectAll(user);
@@ -49,10 +52,10 @@ List<User> list = dao.selectAll(user);
 int result = dao.count(user);
 
 ## 自定义
-MybatisDao支持自定义，通过指定statement，去执行数据库的增删改查操作。
+MybatisDao支持自定义，通过指定statement，去执行数据库的增删改查操作。   
 
-比如 自定义查询单个对象：
+比如 自定义查询单个对象：   
   
-public <T> T select(String statement, Object parameter)
+public <T> T select(String statement, Object parameter)   
 
-其他的也类似，详细请参考具体源码API。
+其他的也类似，详细请参考具体源码API。   
