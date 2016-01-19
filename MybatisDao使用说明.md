@@ -58,4 +58,7 @@ MybatisDao支持自定义，通过指定statement，去执行数据库的增删�
   
 public <T> T select(String statement, Object parameter)   
 
-其他的也类似，详细请参考具体源码API。   
+其他的也类似，详细请参考具体源码MybatisDao API： 
+
+[https://github.com/dreajay/jcode-mybatis/blob/master/src/main/java/com/jcode/mybatis/MybatisDao.java](https://github.com/dreajay/jcode-mybatis/blob/master/src/main/java/com/jcode/mybatis/MybatisDao.java)
+ 
