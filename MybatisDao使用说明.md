@@ -38,9 +38,9 @@ int result = dao.update(user);
 int result = dao.delete(user);
 
 ## 分页查询列表
-List<User> list = dao.selectListByPage(user, pageNum, pageSize);
-或：
-List<User> list = dao.selectListByPage(user, rowNum, pageSize);
+List<User> list = dao.selectListByPage(user, pageNum, pageSize);  
+或： 
+List<User> list = dao.selectListByPage(user, rowNum, pageSize); 
 
 ## 查询所有
 List<User> list = dao.selectAll(user);
